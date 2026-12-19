@@ -2,18 +2,35 @@
 
 A data-driven web application that helps residents, students, and visitors in Rwanda locate nearby hospitals, clinics, and pharmacies while viewing national public health indicators.
 
+- **Live app:** https://cracycamel.tech (installable on Android and iPhone from the browser)
 - **Demo Video:** [Watch Demo Video on YouTube](https://youtu.be/d9uq5ueRULI)
-- **Live Load Balancer URL:** http://35.179.97.207
+- **Original load balancer deployment:** http://35.179.97.207
 
 ---
 
 ## Features & Practical Value
-- **Location-Based Facility Search:** Select from preset Rwandan districts and neighborhoods (Kigali City, Kimironko, Nyarugenge, Bumbogo/ALU Area, Huye, Musanze, Rubavu) or search any custom town across Rwanda.
+- **Emergency Numbers Always Visible:** 912 (ambulance), 112 (police and emergency) and 114 (health line), as one-tap call links.
+- **Use My Location:** Finds facilities near the device's GPS position. Coordinates are checked to be inside Rwanda and are never written to the page URL.
+- **Call and Directions:** Each facility card offers one-tap calling when a phone number is known, directions in Google Maps, opening hours and website where available.
+- **Installable App:** Works as a Progressive Web App with an offline app shell and update prompt.
+- **Location-Based Facility Search:** Tap from preset Rwandan districts and neighborhoods (Kigali City, Kimironko, Nyarugenge, Bumbogo/ALU Area, Huye, Musanze, Rubavu) or search any custom town across Rwanda.
 - **Category Filtering:** Filter healthcare providers by **All Facilities**, **Hospitals**, **Clinics**, or **Pharmacies**.
 - **Interactive Client-Side Search & Sorting:** Filter loaded results in real time by facility name, street, or district, and sort by **Nearest Distance (`km`)** or alphabetically (**A–Z** / **Z–A**) with live category counts.
 - **National Public Health Context:** Displays Rwandan public health metrics (Malaria incidence, Life expectancy at birth, and Measles immunization coverage) from the World Bank Open Data API.
-- **Load Balancer Verification:** Exposes the active backend server (`Web01` / `Web02`) via the custom `X-Served-By` HTTP response header and UI badge.
+- **Load Balancer Verification:** Exposes the active backend server (`Web01` / `Web02`) via the custom `X-Served-By` HTTP response header. The UI badge is shown when the page is opened with `?debug=1`.
 - **Graceful Error Handling:** Provides clear user feedback for empty inputs, locations not found in Rwanda (`404`), API rate limits (`429`), gateway errors (`502`), and upstream timeouts (`504`).
+
+- **Shareable Searches:** The address bar keeps the town and facility type (for example `/?city=huye&type=hospital`), so a search can be bookmarked or sent to someone.
+
+---
+
+## Engineering Notes
+- **Caching:** Facility results are cached for 10 minutes, geocoded towns for a day and World Bank figures for 12 hours, which keeps responses fast and protects the Geoapify free quota.
+- **Input Validation:** Town names are limited to 60 characters of letters and place-name punctuation, and coordinates must fall inside Rwanda, before anything reaches an external API.
+- **Parallel Requests:** The three World Bank indicators are fetched at the same time; if one fails, the others are still shown.
+- **Security Headers:** Content Security Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and a `Permissions-Policy` limiting geolocation to this site.
+- **No Stale Results:** A new search cancels the previous request, so a slow older response can never replace newer results.
+- **Tests:** `pytest` suite with mocked external APIs, run automatically by GitHub Actions on every push and pull request.
 
 ---
 
@@ -30,8 +47,8 @@ A data-driven web application that helps residents, students, and visitors in Rw
 ## Local Setup & Execution
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
-   cd Web_infrustructure
+   git clone https://github.com/hahmed2-crypto/rwanda-healthcare-locator.git
+   cd rwanda-healthcare-locator
    ```
 2. **Create and activate a virtual environment:**
    ```bash
@@ -53,6 +70,11 @@ A data-driven web application that helps residents, students, and visitors in Rw
    python app.py
    ```
    Open `http://127.0.0.1:5000` in your browser.
+6. **Run the tests:**
+   ```bash
+   pip install -r requirements-dev.txt
+   python -m pytest
+   ```
 
 ---
 
