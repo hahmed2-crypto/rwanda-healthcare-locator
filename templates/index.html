@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Rwanda HealthCare Locator</title>
+    <title>Rwanda Healthcare Locator</title>
+    <meta name="description" content="Find hospitals, clinics and pharmacies across Rwanda.">
+    <meta name="theme-color" content="#0f2c59">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Health Locator">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="{{ url_for('static', filename='icons/favicon-32.png') }}" sizes="32x32" type="image/png">
+    <link rel="icon" href="{{ url_for('static', filename='icons/icon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
     <link rel="stylesheet" href="{{url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -12,6 +21,7 @@
         <div class="container nav-content">
             <h1>Rwanda Healthcare Locator</h1>
             <p class="subtitle">Locate Hospitals, clinics, and Pharmacies across Rwanda</p>
+            <button type="button" id="install-app" class="btn-install" hidden>Install app</button>
 
         </div>
         <div class="server-badge" title="Active Backend Server">
@@ -87,11 +97,12 @@
         <div class="container">
             <p>
                 Data powered by <a href="https://geoapify.com" target="_blank" rel="noopener">Geoapify Places & Geocoding API</a>
-                &amp; <a href="https://worldbank.org" target="_blank" rel="nooperner">World Bank Open Data API</a>
+                &amp; <a href="https://worldbank.org" target="_blank" rel="noopener">World Bank Open Data API</a>
             </p>
         </div>
     </footer>
 
     <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script src="{{ url_for('static', filename='pwa.js') }}" defer></script>
 </body>
 </html>
