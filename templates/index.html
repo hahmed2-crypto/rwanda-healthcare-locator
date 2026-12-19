@@ -24,7 +24,7 @@
             <button type="button" id="install-app" class="btn-install" hidden>Install app</button>
 
         </div>
-        <div class="server-badge" title="Active Backend Server">
+        <div class="server-badge" title="Active Backend Server"{% if not show_badge %} hidden{% endif %}>
             Served by: <strong id="server-name">{{ server_name}}</strong>
 
         </div>
