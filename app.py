@@ -39,7 +39,10 @@ def add_server_header(response):
 
 @app.route("/")
 def index():
-    return render_template("index.html", server_name=SERVER_NAME, cities=Rwandan_cities)  
+    # The "Served by" badge is a load-balancer detail for the team; it stays hidden
+    # for visitors and shows only when the page is opened with ?debug=1.
+    show_badge = "debug" in request.args
+    return render_template("index.html", server_name=SERVER_NAME, cities=Rwandan_cities, show_badge=show_badge)  
 
 
 # The service worker must be served from the site root to control the whole app,
@@ -164,7 +167,7 @@ def get_health_stats():
 
     try:
         for code, label in indicators.items():
-            url= f"https://api.worldbank.org/v2/country/RWA/indicator{code}?format=json&per_page=5" 
+            url= f"https://api.worldbank.org/v2/country/RWA/indicator/{code}?format=json&per_page=5" 
             res= requests.get(url, timeout=8)
             res.raise_for_status()
             payload= res.json()

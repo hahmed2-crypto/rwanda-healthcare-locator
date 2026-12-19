@@ -59,6 +59,8 @@ body {
     color: var(--muted)
 }
 
+.server-badge[hidden]{ display: none; }
+
 .server-badge{/*designing what the server(web01) badge would look like on the web*/
     background: #fdf2f4;
     border: 1px solid #f5c2c7;
