@@ -6,11 +6,14 @@
   if (!("serviceWorker" in navigator)) return;
 
   let reloading = false;
+  // On a first visit no worker controls the page yet; when one takes control
+  // that is not an update, so the page must not reload.
+  const hadController = !!navigator.serviceWorker.controller;
 
   // Reload once when a new service worker takes over, so the viewer gets the
   // new version without a manual refresh. The flag stops a reload loop.
   navigator.serviceWorker.addEventListener("controllerchange", function () {
-    if (reloading) return;
+    if (!hadController || reloading) return;
     reloading = true;
     window.location.reload();
   });
