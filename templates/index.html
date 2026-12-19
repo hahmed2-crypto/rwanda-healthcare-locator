@@ -2,107 +2,144 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rwanda Healthcare Locator</title>
-    <meta name="description" content="Find hospitals, clinics and pharmacies across Rwanda.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Rwanda Healthcare Locator - Find hospitals, clinics and pharmacies</title>
+    <meta name="description" content="Find hospitals, clinics and pharmacies near you anywhere in Rwanda, with distances, phone numbers and directions.">
     <meta name="theme-color" content="#0f2c59">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Health Locator">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:title" content="Rwanda Healthcare Locator">
+    <meta property="og:description" content="Find hospitals, clinics and pharmacies near you anywhere in Rwanda.">
+    <meta property="og:image" content="{{ url_for('static', filename='icons/icon-512.png', _external=True) }}">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="{{ url_for('static', filename='icons/favicon-32.png') }}" sizes="32x32" type="image/png">
     <link rel="icon" href="{{ url_for('static', filename='icons/icon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <!--Below i will write a code for header displayment of the title of the app, and the actice load-balanced server-->
-    <header class="navbar">
-        <div class="container nav-content">
-            <h1>Rwanda Healthcare Locator</h1>
-            <p class="subtitle">Locate Hospitals, clinics, and Pharmacies across Rwanda</p>
-            <button type="button" id="install-app" class="btn-install" hidden>Install app</button>
+    <a class="skip-link" href="#results">Skip to results</a>
 
+    <!-- Emergency numbers first: in a health app this is the most important line on the page. -->
+    <div class="emergency-bar" role="region" aria-label="Emergency numbers">
+        <div class="container emergency-content">
+            <span class="emergency-label">Emergency?</span>
+            <a href="tel:912" class="emergency-link"><strong>912</strong> Ambulance</a>
+            <a href="tel:112" class="emergency-link"><strong>112</strong> Police &amp; emergency</a>
+            <a href="tel:114" class="emergency-link"><strong>114</strong> Health line</a>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="brand">
+                <img src="{{ url_for('static', filename='icons/icon.svg') }}" alt="" class="brand-mark" width="40" height="40">
+                <div>
+                    <h1>Rwanda Healthcare Locator</h1>
+                    <p class="subtitle">Hospitals, clinics and pharmacies near you, anywhere in Rwanda</p>
+                </div>
+            </div>
+            <button type="button" id="install-app" class="btn-install" hidden>Install app</button>
         </div>
         <div class="server-badge" title="Active Backend Server"{% if not show_badge %} hidden{% endif %}>
-            Served by: <strong id="server-name">{{ server_name}}</strong>
-
+            Served by: <strong id="server-name">{{ server_name }}</strong>
         </div>
-        
     </header>
 
     <main class="container">
-    <!--Here i will show the user to see the national health indicators section powered by the World bank Open Data API-->
-        <section class="stats-section">
-            <h2 class="section-title">Rwanda National Health Indicator</h2>
+        <!-- Search: one place to type a town, use GPS, or tap a common area. -->
+        <section class="search-card" aria-labelledby="search-heading">
+            <h2 id="search-heading" class="visually-hidden">Search for facilities</h2>
+            <form id="search-form" class="search-form" novalidate>
+                <div class="field field-city">
+                    <label for="city-input">Town or district</label>
+                    <input type="text" id="city-input" name="city" value="Kigali" autocomplete="address-level2"
+                           maxlength="60" placeholder="e.g. Kigali, Muhanga, Rusizi" enterkeyhint="search">
+                </div>
+                <div class="search-actions">
+                    <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+                    <button type="button" id="locate-btn" class="btn btn-secondary">
+                        <span aria-hidden="true" class="locate-icon"></span> Use my location
+                    </button>
+                </div>
+            </form>
+
+            <div class="quick-areas" role="group" aria-label="Popular areas">
+                <span class="quick-label">Popular:</span>
+                {% for key, info in cities.items() %}
+                <button type="button" class="chip" data-city="{{ key }}">{{ info.label }}</button>
+                {% endfor %}
+            </div>
+
+            <fieldset class="type-filter">
+                <legend class="visually-hidden">Facility type</legend>
+                <label class="segment"><input type="radio" name="type" value="all" checked><span>All</span></label>
+                <label class="segment"><input type="radio" name="type" value="hospital"><span>Hospitals</span></label>
+                <label class="segment"><input type="radio" name="type" value="clinic"><span>Clinics</span></label>
+                <label class="segment"><input type="radio" name="type" value="pharmacy"><span>Pharmacies</span></label>
+            </fieldset>
+        </section>
+
+        <!-- Results -->
+        <section id="results" class="results" aria-labelledby="results-heading" tabindex="-1">
+            <div class="results-toolbar">
+                <div>
+                    <h2 id="results-heading" class="results-heading">Nearby facilities</h2>
+                    <p id="status-bar" class="status-bar" role="status" aria-live="polite"></p>
+                </div>
+                <div class="refine">
+                    <label for="filter-input" class="visually-hidden">Filter results</label>
+                    <input type="search" id="filter-input" placeholder="Filter by name or street">
+                    <label for="sort-select" class="visually-hidden">Sort results</label>
+                    <select id="sort-select">
+                        <option value="distance">Nearest first</option>
+                        <option value="name-asc">Name A to Z</option>
+                        <option value="name-desc">Name Z to A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="error-box" class="notice notice-error" role="alert" hidden></div>
+            <div id="facilities-grid" class="facilities-grid"></div>
+        </section>
+
+        <!-- National context, below the results: useful, but not why people open the app. -->
+        <section class="stats-section" aria-labelledby="stats-heading">
+            <h2 id="stats-heading" class="section-title">Rwanda at a glance</h2>
             <div id="health-stats-grid" class="stats-grid">
-                <div class="stat-card">Loading national health metrics</div>
+                <div class="stat-card skeleton" aria-hidden="true"></div>
+                <div class="stat-card skeleton" aria-hidden="true"></div>
+                <div class="stat-card skeleton" aria-hidden="true"></div>
             </div>
+            <p class="stats-source">Source: World Bank Open Data, latest year available.</p>
         </section>
-
-        <section class="controls-card"> <!--in this card or section tag, i will allow the user to interact with app by searching, district selecotor, category filtering, and sorting controls-->
-            <div class="filter-grid">
-                <div class="form-grid">
-                    <label for="preset-city">Quick Select Area</label>
-                    <select id="preset-city">
-                        {% for key, info in cities.items() %}
-                        <option value="{{ Key }}">{{ info.label }}</option>
-                        {% endfor %}
-                        <option value="custom">-- Type Any Town/ District --</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="city-input"> Town Or District in Rwanda</label>
-                    <input type="text" id="city-input" value="kigali" placeholder="e.g. Kigali, Muhanga, Rusizi...">
-                </div>
-
-                <div class="form-group">
-                    <label for="type-select">facility Type</label>
-                    <select id="type-select">
-                        <option value="all">All Facilities</option>
-                        <option value="hospital">Hospitals</option>
-                        <option value="clinic">Clinics</option>
-                        <option value="pharmacy">Pharmacies</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <button id="search-btn"class="primary-btn">Search Facilities</button>
-                </div>
-
-            </div>
-
-
-
-            <div class="secondary-controls">
-                <input type="text" id="filter-input" placeholder="filter loaded results by facility name, district, or street...">
-                <select id="sort-select">
-                    <option value="distance">Sort by: Nearest First</option>
-                    <option value="name-asc">Sort by: Name (A-Z)</option>
-                    <option value="name-desc">Sort by: Name (Z-A)</option>
-                </select>
-            </div>
-        </section>
-
-        <div id="status-bar" class="status-bar"></div>
-        <div id="error-box" class="error-box hidden"></div>
-
-        <section id="facilities-grid" class="facilities-grid"></section> <!--this will allow the card grid to display neary hosptials2, clinics, and pharmacies-->
-        
-
     </main>
 
     <footer class="footer">
         <div class="container">
+            <p class="disclaimer">
+                Facility details come from open map data and may be out of date. Call ahead before you travel.
+                In a medical emergency, call <a href="tel:912">912</a>.
+            </p>
             <p>
-                Data powered by <a href="https://geoapify.com" target="_blank" rel="noopener">Geoapify Places & Geocoding API</a>
-                &amp; <a href="https://worldbank.org" target="_blank" rel="noopener">World Bank Open Data API</a>
+                Data from <a href="https://www.geoapify.com" target="_blank" rel="noopener">Geoapify</a>
+                (OpenStreetMap contributors) and the
+                <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank</a>.
             </p>
         </div>
     </footer>
 
-    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <template id="skeleton-card">
+        <article class="facility-card skeleton-card" aria-hidden="true">
+            <div class="skeleton line w70"></div>
+            <div class="skeleton line w40"></div>
+            <div class="skeleton line w90"></div>
+            <div class="skeleton line w50"></div>
+        </article>
+    </template>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
     <script src="{{ url_for('static', filename='pwa.js') }}" defer></script>
 </body>
 </html>

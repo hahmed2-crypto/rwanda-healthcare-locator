@@ -1,370 +1,453 @@
-:root { /*in this below, i am presetting what sort of colors i want to use for easy*/
+/* Rwanda Healthcare Locator - styles.
+   Mobile first: base rules are for phones, wider screens are added below.
+   Colours keep the original navy and red brand. */
+
+:root {
     --primary: #0f2c59;
     --primary-dark: #091d3e;
-    --bg: #ffffff;
+    --primary-soft: #e8eef8;
     --accent: #a61c2e;
+    --accent-soft: #fdf2f4;
+    --bg: #f5f7fa;
     --card: #ffffff;
-    --text: #111827;
     --surface: #f8fafc;
+    --text: #111827;
     --muted: #52606d;
-    --border: #e5e7eb;
+    --border: #e2e7ed;
+    --border-strong: #8a96a3;   /* 3:1 contrast for form controls */
+    --hospital: #a61c2e;
+    --hospital-soft: #fdecee;
+    --clinic: #0f5f8a;
+    --clinic-soft: #e6f2f9;
+    --pharmacy: #19703d;
+    --pharmacy-soft: #e8f5ec;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+    --shadow-hover: 0 4px 12px rgba(16, 24, 40, 0.10);
+    --focus: 0 0 0 3px rgba(15, 44, 89, 0.35);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
+    margin: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh; 
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
 }
+
+h1, h2, h3, p { margin: 0; }
+
+a { color: var(--primary); }
 
 .container {
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 0 1.25rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
 }
 
-.navbar{
-    background: #ffffff;
-    color: var(--primary);
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--border)
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
 }
 
-.navbar-content{
+.skip-link {
+    position: absolute;
+    left: 1rem; top: -3rem;
+    padding: 0.5rem 1rem;
+    background: var(--primary);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    z-index: 100;
+}
+.skip-link:focus { top: 0.5rem; }
+
+:focus-visible { outline: none; box-shadow: var(--focus); }
+
+[hidden] { display: none !important; }
+
+/* ---------- emergency bar ---------- */
+
+.emergency-bar {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.875rem;
+    padding-top: env(safe-area-inset-top);
+}
+
+.emergency-content {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
 }
 
-.navbar h1{
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.55rem;
-    letter-spacing: -0.01em;
-    color: var(--primary);
-}
+.emergency-label { font-weight: 600; }
 
-.subtitle{
-    color: var(--muted)
-}
-
-.server-badge[hidden]{ display: none; }
-
-.server-badge{/*designing what the server(web01) badge would look like on the web*/
-    background: #fdf2f4;
-    border: 1px solid #f5c2c7;
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    font-weight: 600;
-    display: table;            /* shrink to its text, centred */
-    margin: 0.75rem auto 0;
-    font-size: 0.9rem;
-}
-
-main {
-    flex: 1;
-    padding: 1.5rem 0 2.5rem;
-}
-
-/* World Bank Stats */
-.section-title{
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    margin-bottom: 0.65rem;  
-}
-
-.stats-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 0.85rem;
-}
-
-.stat-card{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
+.emergency-link {
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
     border-radius: 4px;
-    padding: 0.9rem 1rem;
+}
+.emergency-link strong { font-size: 1rem; margin-right: 0.15rem; }
+.emergency-link:hover { text-decoration: underline; }
+.emergency-link:focus-visible { box-shadow: 0 0 0 2px #fff; }
 
+/* ---------- header ---------- */
+
+.site-header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
 }
 
-.stat-value{
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.6rem;
-    font-weight: 700;
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+
+.brand-mark { flex-shrink: 0; border-radius: 10px; }
+
+.brand h1 {
+    font-size: 1.15rem;
+    line-height: 1.25;
     color: var(--primary);
+    letter-spacing: -0.01em;
 }
 
-.stat-label{
-    font-size: 0.85rem;
+.subtitle { color: var(--muted); font-size: 0.875rem; }
+
+.btn-install {
+    flex-shrink: 0;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-install:hover { background: var(--primary); color: #fff; }
+
+.server-badge {
+    display: table;
+    margin: 0 auto 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid #f5c2c7;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 0.8rem;
     font-weight: 600;
 }
 
-.stat-year{
-    font-size: 0.75rem;
-    color: var(--muted);
-}
+/* ---------- search card ---------- */
 
-/* controls */
+main { flex: 1; padding-top: 1.25rem; padding-bottom: 2.5rem; }
 
-.controls-card{
+.search-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1rem;
 }
 
-.filter-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    align-items: end;
-}
+.search-form { display: grid; gap: 0.75rem; }
 
-.form-group{
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-}
-
-.form-group label{
-    font-size: 0.82rem;
+.field label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: var(--muted);
-}
-
-select, input[type="text"]{
-    padding: 0.6rem 0.7rem;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 0.95rem;
-    background: #fff;
     color: var(--text);
 }
 
-select:focus, input:focus{
-    outline: 2px solid var(--primary);
-    border-color: transparent;
-}
-
-.primary-btn{
-    padding: 0.65rem 1.1rem;
-    background: var(--primary);
-    color: #fff;
-    border: 1px solid var(--primary);
-    border-radius: 4px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.primary-btn:hover{
-    background: var(--primary-dark);
-}
-
-.secondary-controls{
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    flex-wrap: wrap;
-
-
-}
-
-.secondary-controls input{
-    flex: 1;
-    min-width: 240px;
-}
-
-/* status and its error */
-
-.status-bar{
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 1rem;
-}
-
-.error-box{
-    background: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-    padding: 0.85rem 1rem;
-    border-radius: 8px;
-    margin-bottom: 1rem; 
-}
-
-.hidden {
-    display: none;
-}
-
-.facilities-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1rem;
-}
-
-.facility-card{
+input[type="text"], input[type="search"], select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.75rem;
-    transition: transform 0.15s, box-shadow 0.15s;
+    color: var(--text);
+    font: inherit;
 }
+input::placeholder { color: #6b7683; }
 
-.facility-card:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+.search-actions { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; }
+.search-actions .btn { white-space: nowrap; }
 
-} 
-
-.card-top{
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.5rem;
-}
-
-.facility-name{
-    font-size: 1.05rem;
-    font-weight: 700;
-}
-
-.badge{
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    white-space: nowrap;
-}
-
-
-.badge-hospital{
-    background: #fee2e2;
-    color: #991b1b;
-}
-
-.badge-clinic{
-    background: #e0f2fe;
-    color: #075985;
-}
-
-.badge-pharmacy{
-    background:#dcfce7;
-    color: #166534;
-}
-
-.facility-meta{
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-top: 0.25rem;
-}
-
-
-.card-footer{
-    display: flex;
-    justify-content: space-between;
+.btn {
+    display: inline-flex;
     align-items: center;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.85rem;
-}
-
-
-.map-link{
-    color: var(--accent);
-    font-size: 0.78rem;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font: inherit;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.map-link:hover{
-    text-decoration: underline;
+.btn-primary { border: 1px solid var(--primary); background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-secondary { border: 1px solid var(--border-strong); background: var(--card); color: var(--primary); }
+.btn-secondary:hover { background: var(--primary-soft); border-color: var(--primary); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+
+/* Crosshair drawn in CSS so it needs no extra request. */
+.locate-icon {
+    width: 14px; height: 14px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    position: relative;
+}
+.locate-icon::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
-.footer{
-    background: #fff;
-    border-top: 1px solid var(--border);
-    padding: 1rem 0;
+.quick-areas {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+}
+
+.quick-label {
+    align-self: center;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.chip {
+    flex-shrink: 0;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+
+.type-filter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.25rem;
+    margin: 0.9rem 0 0;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.segment { position: relative; }
+.segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segment span {
+    display: block;
+    padding: 0.5rem 0.25rem;
+    border-radius: 6px;
     text-align: center;
     font-size: 0.85rem;
+    font-weight: 600;
     color: var(--muted);
 }
+.segment input:checked + span { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+.segment input:focus-visible + span { box-shadow: var(--focus); }
 
-.footer a {
-    color: var(--primary);
-    text-decoration: none;
+/* ---------- results ---------- */
+
+.results { margin-top: 1.5rem; outline: none; }
+
+.results-toolbar { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+
+.results-heading { font-size: 1.1rem; }
+
+.status-bar { color: var(--muted); font-size: 0.9rem; min-height: 1.35em; }
+
+.refine { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+.refine select { width: auto; }
+
+.facilities-grid { display: grid; gap: 0.75rem; }
+
+.facility-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s ease;
 }
+.facility-card:hover { box-shadow: var(--shadow-hover); }
 
-/**/
-@media (max-width: 640px){
-    .navbar-content{
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
 
-    .secondary-controls{
-        flex-direction: column;
-    }
-}
+.facility-name { font-size: 1rem; line-height: 1.35; }
 
-/*clear print for the layout of facility searh results*/
-@media print{
-    .controls-card,
-    .footer{
-        display: none;
-    }
-}
-
-/* ---------- App install and update UI ---------- */
-
-.btn-install{
-    margin-top: 0.75rem;
-    padding: 0.45rem 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+.badge {
+    flex-shrink: 0;
+    padding: 0.15rem 0.6rem;
     border-radius: 999px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    cursor: pointer;
+}
+.badge-hospital { background: var(--hospital-soft); color: var(--hospital); }
+.badge-clinic { background: var(--clinic-soft); color: var(--clinic); }
+.badge-pharmacy { background: var(--pharmacy-soft); color: var(--pharmacy); }
+
+.tag-emergency { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+
+.facility-address { color: var(--muted); font-size: 0.9rem; }
+
+.facility-hours { font-size: 0.85rem; color: var(--text); }
+
+.facility-website { font-size: 0.85rem; overflow-wrap: anywhere; }
+.facility-hours span { font-weight: 600; margin-right: 0.25rem; }
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
 }
 
-.btn-install:hover,
-.btn-install:focus-visible{
-    background: #ffffff;
+.distance { font-weight: 600; white-space: nowrap; }
+.muted { color: var(--muted); font-weight: 400; }
+
+.actions { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+
+.action {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
     color: var(--primary);
+    white-space: nowrap;
+}
+.action:hover { border-color: var(--primary); background: var(--primary-soft); }
+.action-call { background: var(--primary); border-color: var(--primary); color: #fff; }
+.action-call:hover { background: var(--primary-dark); }
+
+/* ---------- empty, error and loading states ---------- */
+
+.notice {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+.notice-error { background: var(--accent-soft); border-color: #f5c2c7; color: #8a1424; margin-bottom: 1rem; }
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+}
+.empty-title { font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+
+.skeleton {
+    background: linear-gradient(90deg, #eef1f5 25%, #e2e7ed 37%, #eef1f5 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+    border-radius: 6px;
+}
+.skeleton-card { gap: 0.6rem; }
+.line { height: 0.8rem; }
+.w40 { width: 40%; } .w50 { width: 50%; } .w70 { width: 70%; } .w90 { width: 90%; }
+
+@keyframes shimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
 }
 
-.btn-install[hidden]{ display: none; }
+/* ---------- national statistics ---------- */
 
-.update-banner{
+.stats-section { margin-top: 2.5rem; }
+
+.section-title { font-size: 1.1rem; margin-bottom: 0.75rem; }
+
+.stats-grid { display: grid; gap: 0.75rem; }
+
+.stat-card {
+    min-height: 96px;
+    padding: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.stat-value { font-size: 1.6rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+.stat-unit { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.stat-label { margin-top: 0.25rem; font-size: 0.9rem; }
+.stat-year { margin-top: 0.15rem; font-size: 0.8rem; color: var(--muted); }
+
+.stats-source { margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- footer ---------- */
+
+.footer {
+    padding: 1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom));
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+.footer p + p { margin-top: 0.5rem; }
+.disclaimer { color: var(--text); }
+
+/* ---------- update banner (installed app) ---------- */
+
+.update-banner {
     position: fixed;
     left: 50%;
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
@@ -374,40 +457,56 @@ select:focus, input:focus{
     gap: 0.75rem;
     max-width: calc(100vw - 2rem);
     padding: 0.6rem 0.75rem 0.6rem 1rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--primary);
-    color: #ffffff;
+    color: #fff;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     font-size: 0.95rem;
     z-index: 1000;
 }
-
-.update-banner .btn-update{
+.update-banner .btn-update {
     padding: 0.35rem 0.8rem;
     border: none;
-    border-radius: 8px;
-    background: #ffffff;
+    border-radius: var(--radius-sm);
+    background: #fff;
     color: var(--primary);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
 }
-
-.update-banner .btn-dismiss{
+.update-banner .btn-dismiss {
     padding: 0.2rem 0.5rem;
     border: none;
     background: transparent;
-    color: #ffffff;
+    color: #fff;
     font-size: 1.2rem;
     line-height: 1;
     cursor: pointer;
 }
+.update-banner button:focus-visible { box-shadow: 0 0 0 2px #fff; }
 
-.update-banner button:focus-visible{
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
+/* ---------- wider screens ---------- */
+
+@media (min-width: 640px) {
+    .brand h1 { font-size: 1.35rem; }
+    .search-card { padding: 1.25rem; }
+    .search-form { grid-template-columns: 1fr auto; align-items: end; }
+    .search-actions { grid-template-columns: auto auto; }
+    .quick-areas { flex-wrap: wrap; overflow: visible; }
+    .type-filter { max-width: 480px; }
+    .results-toolbar { grid-template-columns: 1fr minmax(320px, 420px); align-items: end; }
+    .facilities-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (prefers-reduced-motion: reduce){
-    .btn-install, .update-banner .btn-update{ transition: none; }
+@media (min-width: 960px) {
+    .facilities-grid, .stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+    .emergency-bar, .search-card, .refine, .actions, .btn-install, .update-banner { display: none !important; }
+    .facility-card { box-shadow: none; break-inside: avoid; }
 }
