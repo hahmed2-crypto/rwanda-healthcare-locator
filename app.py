@@ -41,6 +41,23 @@ def add_server_header(response):
 def index():
     return render_template("index.html", server_name=SERVER_NAME, cities=Rwandan_cities)  
 
+
+# The service worker must be served from the site root to control the whole app,
+# and it must never be cached by the browser, or updates would not reach viewers.
+@app.route("/service-worker.js")
+def service_worker():
+    response = app.send_static_file("service-worker.js")
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@app.route("/manifest.webmanifest")
+def web_manifest():
+    response = app.send_static_file("manifest.webmanifest")
+    response.mimetype = "application/manifest+json"
+    return response
+
 @app.route("/api/facilities", methods=["GET"])
 def get_facilites():
     if not GEOAPIFY_API_KEY:

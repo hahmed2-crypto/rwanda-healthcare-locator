@@ -65,6 +65,9 @@ body {
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
     font-weight: 600;
+    display: table;            /* shrink to its text, centred */
+    margin: 0.75rem auto 0;
+    font-size: 0.9rem;
 }
 
 main {
@@ -334,4 +337,75 @@ select:focus, input:focus{
     .footer{
         display: none;
     }
+}
+
+/* ---------- App install and update UI ---------- */
+
+.btn-install{
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-install:hover,
+.btn-install:focus-visible{
+    background: #ffffff;
+    color: var(--primary);
+}
+
+.btn-install[hidden]{ display: none; }
+
+.update-banner{
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.6rem 0.75rem 0.6rem 1rem;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    font-size: 0.95rem;
+    z-index: 1000;
+}
+
+.update-banner .btn-update{
+    padding: 0.35rem 0.8rem;
+    border: none;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.update-banner .btn-dismiss{
+    padding: 0.2rem 0.5rem;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.update-banner button:focus-visible{
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .btn-install, .update-banner .btn-update{ transition: none; }
 }
