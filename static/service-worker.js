@@ -10,7 +10,7 @@
  *   - Static files: stale-while-revalidate, so the app opens instantly.
  */
 
-const CACHE_VERSION = "rhl-v1";
+const CACHE_VERSION = "rhl-v2";
 const SHELL_CACHE = CACHE_VERSION + "-shell";
 const RUNTIME_CACHE = CACHE_VERSION + "-runtime";
 
